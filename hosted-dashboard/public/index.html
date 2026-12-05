@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f1">
+    <title>The Within · Shopify Analytics</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <script src="/assets/chart.js" defer></script>
+    <script type="module" src="/dashboard.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to analytics</a>
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="The Within dashboard">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">The Within</span>
+      </a>
+
+      <nav class="nav" aria-label="Analytics">
+        <a href="#overview" data-nav="overview" aria-current="page">
+          <span class="icon" aria-hidden="true">space_dashboard</span>Overview
+        </a>
+        <a href="#sales" data-nav="sales">
+          <span class="icon" aria-hidden="true">monitoring</span>Sales
+        </a>
+        <a href="#traffic" data-nav="traffic">
+          <span class="icon" aria-hidden="true">language</span>Traffic
+        </a>
+        <a href="#customers" data-nav="customers">
+          <span class="icon" aria-hidden="true">group</span>Customers
+        </a>
+        <a href="/pre-launch-signups">
+          <span class="icon" aria-hidden="true">person_add</span>Pre-launch Signups
+        </a>
+      </nav>
+
+      <div class="store-control" id="store-control">
+        <span class="store-icon icon" aria-hidden="true">storefront</span>
+        <span class="store-copy">
+          <strong>Shopify connection</strong>
+          <span id="store-status">Checking connection</span>
+        </span>
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs" aria-label="Current section">
+          <span>Analytics</span>
+          <span class="icon" aria-hidden="true">chevron_right</span>
+          <strong id="section-label">Overview</strong>
+        </div>
+        <div class="sync-meta">
+          <span class="icon" aria-hidden="true">schedule</span>
+          <span id="sync-time">Waiting for Shopify</span>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1 id="page-title">Store overview</h1>
+            <p id="page-description">Sales, traffic, and customers for The Within.</p>
+          </div>
+          <div class="toolbar">
+            <button class="date-button" id="date-button" type="button" aria-haspopup="dialog">
+              <span class="icon" aria-hidden="true">calendar_today</span>
+              <span class="date-button-copy">
+                <strong id="period-label">Last 30 days</strong>
+                <span id="range-label">Calculating dates</span>
+              </span>
+              <span class="icon date-chevron" aria-hidden="true">expand_more</span>
+            </button>
+            <button class="refresh-button" id="refresh-button" type="button" aria-label="Refresh Shopify reports" title="Refresh Shopify reports">
+              <span class="icon" aria-hidden="true">refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="connection-banner" id="connection-banner" aria-labelledby="connection-title" hidden>
+          <span class="connection-icon icon" id="connection-icon" aria-hidden="true">link</span>
+          <div class="connection-copy">
+            <h2 id="connection-title">Waiting for Shopify reports</h2>
+            <p id="connection-message"></p>
+          </div>
+        </section>
+        <p class="sr-only" id="report-announcement" role="status"></p>
+
+        <div id="report-content" aria-busy="true">
+          <section class="metric-grid" id="metric-grid" aria-label="Key metrics"></section>
+
+          <div class="report-grid" id="report-grid">
+            <section class="panel trend-panel" aria-labelledby="trend-title">
+              <div class="panel-heading trend-heading">
+                <div>
+                  <h2 id="trend-title">Performance over time</h2>
+                  <p id="trend-context">Daily reporting</p>
+                </div>
+                <div class="metric-switch" id="metric-switch" role="group" aria-label="Chart metric"></div>
+              </div>
+              <div class="chart-area">
+                <canvas id="trend-chart" role="img" aria-label="Shopify performance chart" hidden></canvas>
+                <div class="chart-placeholder" id="chart-placeholder">
+                  <div class="chart-gridlines" aria-hidden="true"></div>
+                  <div class="chart-empty-message">
+                    <span class="empty-chart-icon icon" aria-hidden="true">show_chart</span>
+                    <strong id="chart-empty-title">Loading Shopify reports</strong>
+                    <span id="chart-empty-context"></span>
+                  </div>
+                </div>
+              </div>
+              <details class="chart-data" id="chart-data" hidden>
+                <summary>View chart data</summary>
+                <div class="chart-table-wrap">
+                  <table>
+                    <thead><tr><th scope="col">Date</th><th scope="col" id="chart-table-metric">Revenue</th></tr></thead>
+                    <tbody id="chart-table-body"></tbody>
+                  </table>
+                </div>
+              </details>
+            </section>
+
+            <section class="panel funnel-panel" aria-labelledby="funnel-title" data-views="overview traffic">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="funnel-title">Conversion funnel</h2>
+                  <p>Share of Online Store sessions</p>
+                </div>
+                <span class="panel-icon icon" aria-hidden="true">filter_alt</span>
+              </div>
+              <ol class="funnel" id="funnel"></ol>
+            </section>
+          </div>
+
+          <div class="breakdown-grid" data-views="overview traffic">
+            <section class="panel breakdown-panel" aria-labelledby="countries-title">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="countries-title">Traffic by country</h2>
+                  <p>Top countries by sessions</p>
+                </div>
+                <span class="panel-icon icon" aria-hidden="true">public</span>
+              </div>
+              <div class="breakdown-content" id="countries"></div>
+            </section>
+
+            <section class="panel breakdown-panel" aria-labelledby="sources-title">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="sources-title">Traffic sources</h2>
+                  <p>Top referring sources by sessions</p>
+                </div>
+                <span class="panel-icon icon" aria-hidden="true">alt_route</span>
+              </div>
+              <div class="breakdown-content" id="sources"></div>
+            </section>
+          </div>
+
+          <section class="panel customer-summary" aria-labelledby="customer-summary-title" data-views="overview">
+            <div class="panel-heading">
+              <div>
+                <h2 id="customer-summary-title">Customers</h2>
+                <p>Customers who placed an order in this date range</p>
+              </div>
+              <a class="text-link" href="#customers">Customer report <span class="icon" aria-hidden="true">arrow_forward</span></a>
+            </div>
+            <dl class="detail-grid" id="overview-customers"></dl>
+          </section>
+
+          <section class="panel customer-summary" aria-labelledby="customer-sales-title" data-views="customers" hidden>
+            <div class="panel-heading">
+              <div>
+                <h2 id="customer-sales-title">Revenue by customer type</h2>
+                <p>Total sales grouped by whether it was the customer’s first purchase</p>
+              </div>
+              <span class="panel-icon icon" aria-hidden="true">payments</span>
+            </div>
+            <dl class="detail-grid two-up" id="customer-sales"></dl>
+          </section>
+
+          <footer class="report-footer">
+            <span id="report-source">Shopify Analytics</span>
+            <span id="report-timezone">Dates follow the store’s time zone when connected.</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="date-dialog" class="modal" aria-labelledby="date-dialog-title">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="date-dialog-title">Date range</h2>
+          <p id="date-dialog-context">Choose a preset or enter specific dates.</p>
+        </div>
+        <button class="close-button icon" type="button" data-close="date-dialog" aria-label="Close date filter">close</button>
+      </div>
+      <div class="presets" id="presets" aria-label="Date presets">
+        <button type="button" data-period="last_7">Last 7 days</button>
+        <button type="button" data-period="last_30">Last 30 days</button>
+        <button type="button" data-period="last_90">Last 90 days</button>
+        <button type="button" data-period="month_to_date">Month to date</button>
+        <button type="button" data-period="year_to_date">Year to date</button>
+      </div>
+      <form id="date-form">
+        <fieldset class="date-fields">
+          <legend>Custom dates</legend>
+          <label>Start date <input type="date" id="start-date" required></label>
+          <label>End date <input type="date" id="end-date" required></label>
+        </fieldset>
+        <p class="field-error" id="date-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button class="button secondary-button" type="button" data-close="date-dialog">Cancel</button>
+          <button class="button primary-button" type="submit">Apply dates</button>
+        </div>
+      </form>
+    </dialog>
+
+  </body>
+</html>
