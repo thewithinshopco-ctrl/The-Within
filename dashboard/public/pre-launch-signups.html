@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6f1">
+    <title>Pre-launch Signups · The Within</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <link rel="stylesheet" href="/signups.css">
+    <script type="module" src="/signups.js"></script>
+  </head>
+  <body class="signups-page">
+    <a class="skip-link" href="#main">Skip to signups</a>
+    <aside class="sidebar">
+      <a class="brand" href="/#overview" aria-label="The Within dashboard">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">The Within</span>
+      </a>
+      <nav class="nav" aria-label="Analytics">
+        <a href="/#overview"><span class="icon" aria-hidden="true">space_dashboard</span>Overview</a>
+        <a href="/#sales"><span class="icon" aria-hidden="true">monitoring</span>Sales</a>
+        <a href="/#traffic"><span class="icon" aria-hidden="true">language</span>Traffic</a>
+        <a href="/#customers"><span class="icon" aria-hidden="true">group</span>Customers</a>
+        <a href="/pre-launch-signups" aria-current="page"><span class="icon" aria-hidden="true">person_add</span>Pre-launch Signups</a>
+      </nav>
+      <div class="store-control">
+        <span class="store-icon icon" aria-hidden="true">mail</span>
+        <span class="store-copy">
+          <strong>Signup inbox</strong>
+          <span id="inbox-phase">Checking inbox</span>
+        </span>
+        <span class="status-dot" id="inbox-dot" aria-hidden="true" data-state="loading"></span>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs" aria-label="Current section">
+          <span>Analytics</span><span class="icon" aria-hidden="true">chevron_right</span><strong>Pre-launch Signups</strong>
+        </div>
+        <div class="sync-meta">
+          <span class="icon" aria-hidden="true">schedule</span>
+          <span id="inbox-last-sync">Checking inbox</span>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Pre-launch Signups</h1>
+            <p>Submissions from The Within’s Shopify password page.</p>
+          </div>
+          <div class="toolbar signup-actions">
+            <button class="button secondary-button" id="sync-signups" type="button" disabled>
+              <span class="icon" aria-hidden="true">sync</span>Sync now
+            </button>
+            <button class="button primary-button" id="export-signups" type="button" disabled>
+              <span class="icon" aria-hidden="true">download</span>Export CSV
+            </button>
+          </div>
+        </div>
+
+        <section class="connection-banner" id="inbox-message" hidden aria-live="polite">
+          <span class="connection-icon icon" id="inbox-message-icon" aria-hidden="true">mail</span>
+          <div class="connection-copy">
+            <h2 id="inbox-message-title"></h2>
+            <p id="inbox-message-text"></p>
+          </div>
+        </section>
+
+        <section class="signup-summary" aria-label="Signup totals and country distribution">
+          <div class="signup-totals">
+            <article class="metric-card signup-metric">
+              <div class="metric-title"><span class="metric-icon icon" aria-hidden="true">group</span><h2>Total signups</h2></div>
+              <div class="metric-value" id="total-signups">—</div>
+              <p class="metric-note">All saved submissions</p>
+            </article>
+            <article class="metric-card signup-metric">
+              <div class="metric-title"><span class="metric-icon stone icon" aria-hidden="true">language</span><h2>Unique countries</h2></div>
+              <div class="metric-value" id="total-countries">—</div>
+              <p class="metric-note">Countries selected at signup</p>
+            </article>
+          </div>
+          <div class="panel signup-countries">
+            <div class="panel-heading">
+              <div>
+                <h2>Signups by country</h2>
+                <p id="distribution-caption">Share of matching submissions</p>
+              </div>
+              <span class="panel-icon icon" aria-hidden="true">bar_chart</span>
+            </div>
+            <ul class="signup-distribution" id="country-distribution" aria-label="Country distribution" hidden></ul>
+            <p class="signup-chart-empty" id="distribution-empty">Loading signups…</p>
+          </div>
+        </section>
+
+        <section class="panel signup-table-panel" aria-labelledby="signup-table-title">
+          <div class="panel-heading signup-table-heading">
+            <div>
+              <h2 id="signup-table-title">Submissions</h2>
+              <p id="signup-result-count" aria-live="polite">Loading signups…</p>
+            </div>
+          </div>
+          <form class="signup-filters" id="signup-filters" aria-label="Filter submissions">
+            <div class="signup-filter-field signup-search">
+              <label for="signup-search">Search</label>
+              <span class="signup-search-field">
+                <span class="icon" aria-hidden="true">search</span>
+                <input id="signup-search" type="search" placeholder="Email, country, or comment" maxlength="256">
+              </span>
+            </div>
+            <div class="signup-filter-field signup-country-filter">
+              <label for="signup-country">Country</label>
+              <select id="signup-country"><option value="">All countries</option></select>
+            </div>
+            <div class="signup-filter-field">
+              <label for="signup-from">From</label>
+              <input id="signup-from" type="date">
+            </div>
+            <div class="signup-filter-field">
+              <label for="signup-through">Through</label>
+              <input id="signup-through" type="date">
+            </div>
+            <button class="button secondary-button signup-clear" id="clear-signup-filters" type="button" disabled>Clear filters</button>
+          </form>
+          <p class="field-error" id="signup-filter-error" role="alert" hidden></p>
+          <div class="signup-table-scroll" id="signup-table-scroll" tabindex="0" aria-label="Signup spreadsheet" aria-busy="true">
+            <table class="signup-table">
+              <thead>
+                <tr>
+                  <th scope="col"><button type="button" data-sort="email">Email address<span class="icon" aria-hidden="true">unfold_more</span></button></th>
+                  <th scope="col"><button type="button" data-sort="country">Country<span class="icon" aria-hidden="true">unfold_more</span></button></th>
+                  <th scope="col"><button type="button" data-sort="comments">Customer comments<span class="icon" aria-hidden="true">unfold_more</span></button></th>
+                  <th scope="col" aria-sort="descending"><button type="button" data-sort="time">Submitted<span class="icon" aria-hidden="true">south</span></button></th>
+                </tr>
+              </thead>
+              <tbody id="signup-rows">
+                <tr><td colspan="4" class="signup-table-empty">Loading signups…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="signup-table-footer">
+            <span id="signup-page-detail"></span>
+            <div class="signup-pagination" id="signup-pagination" hidden>
+              <button class="button secondary-button" id="signup-prev-page" type="button">Previous</button>
+              <button class="button secondary-button" id="signup-next-page" type="button">Next</button>
+            </div>
+          </div>
+        </section>
+        <footer class="report-footer">
+          <span>Shopify contact notifications</span>
+          <span id="signups-timezone"></span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
