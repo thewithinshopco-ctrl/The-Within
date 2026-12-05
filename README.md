@@ -6,7 +6,11 @@ To apply the form to an existing Shopify theme, copy the snippet and stylesheet 
 
 Load the stylesheet and render the snippet in the password page section. Remove the legacy email-only block and its entry in the password template’s block order so visitors use a single signup form.
 
+<!-- {% raw %} -->
+
 ```liquid
 {{ 'password-feedback.css' | asset_url | stylesheet_tag }}
 {% render 'password-feedback' %}
 ```
+
+<!-- {% endraw %} -->
